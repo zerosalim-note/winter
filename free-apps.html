@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>제로살림 무료 자료실 — 학습 웹앱 모음</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <style>
+      :root {
+        --cream: #FBF7F0;
+        --paper: #FFFFFF;
+        --ink: #2B2B26;
+        --ink-soft: #5C5A50;
+        --green: #2E5E4E;
+        --green-deep: #234A3D;
+        --green-tint: #E4EFE8;
+        --orange: #D96B43;
+        --orange-tint: #FAE9E1;
+        --blue: #3D7EA6;
+        --blue-tint: #E3EEF5;
+        --line: #E9E0D2;
+        --radius: 20px;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+        line-height: 1.55;
+        word-break: keep-all;
+      }
+      .wrap {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 28px 18px 40px;
+      }
+
+      /* ---------- Header ---------- */
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--green);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        padding: 6px 13px;
+        border-radius: 999px;
+      }
+      .brand svg { flex: none; }
+      h1 {
+        margin: 16px 0 8px;
+        font-size: 30px;
+        line-height: 1.25;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--green-deep);
+      }
+      h1 .accent { color: var(--orange); }
+      .lede {
+        margin: 0;
+        font-size: 16px;
+        color: var(--ink-soft);
+      }
+      .lede strong { color: var(--ink); font-weight: 700; }
+
+      /* ---------- Cards ---------- */
+      .cards {
+        display: grid;
+        gap: 18px;
+        margin-top: 26px;
+      }
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px 20px 20px;
+        box-shadow: 0 2px 10px rgba(46, 94, 78, 0.06);
+      }
+      .card-top {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .icon {
+        flex: none;
+        width: 58px;
+        height: 58px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+      }
+      .icon-green { background: var(--green-tint); }
+      .icon-orange { background: var(--orange-tint); }
+      .icon-blue { background: var(--blue-tint); }
+      .card h2 {
+        margin: 2px 0 4px;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        line-height: 1.3;
+      }
+      .card .desc {
+        margin: 0;
+        font-size: 15px;
+        color: var(--ink-soft);
+      }
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 14px;
+      }
+      .badge {
+        font-size: 12.5px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        line-height: 1.4;
+      }
+      .badge-free { background: var(--green); color: #fff; }
+      .badge-app { background: var(--blue-tint); color: var(--blue); }
+      .badge-age { background: #F3EEE3; color: var(--ink-soft); }
+      .points {
+        list-style: none;
+        margin: 14px 0 0;
+        padding: 14px 0 0;
+        border-top: 1px dashed var(--line);
+        display: grid;
+        gap: 7px;
+      }
+      .points li {
+        font-size: 14.5px;
+        color: var(--ink-soft);
+        padding-left: 20px;
+        position: relative;
+      }
+      .points li::before {
+        content: "";
+        position: absolute;
+        left: 2px;
+        top: 8px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--orange);
+      }
+      .points li strong { color: var(--ink); font-weight: 700; }
+      .open-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 18px;
+        min-height: 52px;
+        border-radius: 14px;
+        background: var(--green);
+        color: #fff;
+        font-size: 16.5px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: background 0.15s ease;
+      }
+      .open-btn:hover, .open-btn:focus-visible { background: var(--green-deep); }
+      .open-btn:active { background: var(--green-deep); }
+      .open-btn svg { flex: none; }
+
+      /* ---------- Footer ---------- */
+      .note {
+        margin-top: 26px;
+        background: var(--green-tint);
+        border-radius: var(--radius);
+        padding: 18px 20px;
+        font-size: 14.5px;
+        color: var(--green-deep);
+      }
+      .note strong { font-weight: 800; }
+      .note p { margin: 0; }
+      .note p + p { margin-top: 6px; }
+      footer {
+        margin-top: 22px;
+        text-align: center;
+        font-size: 13px;
+        color: #9A958A;
+      }
+
+      @media (min-width: 560px) {
+        .wrap { padding-top: 40px; }
+        h1 { font-size: 34px; }
+        .card { padding: 26px 24px 22px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <span class="brand">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21c0-6 1.5-10.5 8-13-1 8-3 12.5-8 13Z" fill="#fff"/><path d="M12 21c0-5-1.2-8.5-6.5-10.5C6.3 17 8 20 12 21Z" fill="#BFE3CF"/><path d="M12 21v-8" stroke="#2E5E4E" stroke-width="1.6" stroke-linecap="round"/></svg>
+        제로살림 무료 자료실
+      </span>
+      <h1>무료 학습 웹앱 <span class="accent">모음</span></h1>
+      <p class="lede">설치 없이 브라우저에서 바로 열리는 <strong>아이 학습·생활 습관 웹앱 3종</strong>이에요. 전부 무료로 쓸 수 있어요.</p>
+
+      <div class="cards">
+
+        <!-- 새싹 퀘스트 -->
+        <article class="card">
+          <div class="card-top">
+            <div class="icon icon-green" aria-hidden="true">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M12 20v-7" stroke="#2E5E4E" stroke-width="2" stroke-linecap="round"/><path d="M12 13c0-3.6-2.4-5.6-6.5-5.8.5 4 2.4 6 6.5 5.8Z" fill="#2E5E4E"/><path d="M12 11c.2-3.4 2.2-5.2 6-5.4-.3 3.8-2.1 5.6-6 5.4Z" fill="#D96B43"/><path d="M5 20.5h14" stroke="#2E5E4E" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h2>새싹 퀘스트</h2>
+              <p class="desc">공부하고 할 일을 마치면 XP와 칭찬 도장이 쌓이는 어린이 습관·용돈 학습 앱</p>
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-free">무료 나눔</span>
+            <span class="badge badge-app">웹앱</span>
+            <span class="badge badge-age">5세 ~ 초등 4학년</span>
+          </div>
+          <ul class="points">
+            <li>연령별 <strong>4단계 학습 길</strong> — 5~6세 한글 전부터 초등 3~4학년 심화(한자·속담)까지</li>
+            <li>할 일 체크하면 <strong>용돈 적립 + 칭찬 도장</strong>, 공부 타이머 포함</li>
+            <li>아이 <strong>최대 5명</strong>까지 등록해서 형제·자매 함께 사용</li>
+          </ul>
+          <a class="open-btn" href="https://zerosalim-note.github.io/study/" target="_blank" rel="noopener">
+            바로 열기
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </article>
+
+        <!-- 한자 급수 탐험대 -->
+        <article class="card">
+          <div class="card-top">
+            <div class="icon icon-orange" aria-hidden="true">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="4" stroke="#D96B43" stroke-width="2"/><text x="12" y="16.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#D96B43" font-family="'Pretendard Variable', Pretendard, sans-serif">漢</text></svg>
+            </div>
+            <div>
+              <h2>한자 급수 탐험대</h2>
+              <p class="desc">급수별로 차근차근 모험하듯 익히는 어린이 한자 공부 웹앱</p>
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-free">무료 나눔</span>
+            <span class="badge badge-app">웹앱</span>
+            <span class="badge badge-age">초등학생</span>
+          </div>
+          <ul class="points">
+            <li><strong>급수별 한자</strong>를 단계 따라 하나씩 정복하는 탐험 방식</li>
+            <li>급수 시험 준비를 게임처럼 가볍게 시작하기 좋아요</li>
+          </ul>
+          <a class="open-btn" href="https://zerosalim-note.github.io/study/hanja/" target="_blank" rel="noopener">
+            바로 열기
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </article>
+
+        <!-- 아침 루틴 대시보드 -->
+        <article class="card">
+          <div class="card-top">
+            <div class="icon icon-blue" aria-hidden="true">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="4.2" fill="#3D7EA6"/><path d="M12 4.5v2M4.8 13H7M17 13h2.2M6.9 7.9l1.4 1.4M17.1 7.9l-1.4 1.4" stroke="#3D7EA6" stroke-width="2" stroke-linecap="round"/><path d="M3.5 20.5h17" stroke="#D96B43" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h2>우리 가족 아침 루틴 대시보드</h2>
+              <p class="desc">등교 준비 순서를 한 화면에서 체크하는 아침 준비 도우미</p>
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge badge-free">무료 나눔</span>
+            <span class="badge badge-app">웹앱</span>
+            <span class="badge badge-age">온 가족</span>
+          </div>
+          <ul class="points">
+            <li>아침에 할 일을 순서대로 체크하며 <strong>스스로 준비하는 습관</strong> 만들기</li>
+            <li><strong>요일별 준비물</strong>은 오늘 것만 크게 보여줘서 빠뜨릴 일이 줄어요</li>
+            <li>태블릿에 켜 두고 쓰는 <strong>큰 시계 화면</strong></li>
+          </ul>
+          <a class="open-btn" href="https://zerosalim-morning.netlify.app" target="_blank" rel="noopener">
+            바로 열기
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </article>
+
+      </div>
+
+      <div class="note">
+        <p><strong>쓰는 법</strong> — 버튼을 누르면 새 창으로 바로 열려요. 앱 설치도, 회원가입도 필요 없어요.</p>
+        <p>홈 화면에 추가해 두면 앱처럼 눌러서 바로 쓸 수 있어요.</p>
+      </div>
+
+      <div style="text-align:center;margin-top:20px">
+        <a href="https://zerosalim-note.github.io/winter/free-pdf.html" style="display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;color:var(--green-deep);text-decoration:none;border:1.5px solid var(--green);padding:11px 18px;border-radius:999px;background:var(--paper)">🖨 인쇄해서 쓰는 무료 PDF 모음 보기 →</a>
+      </div>
+
+      <footer>제로살림 · <a href="https://litt.ly/0salim" style="color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px">인스타그램 @0salim.note</a></footer>
+    </main>
+  </body>
+</html>

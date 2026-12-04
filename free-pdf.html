@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>제로살림 무료 자료실 — 학습·놀이 PDF 모음</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF7F0; --bg2:#FFFDF8; --card:#FFFFFF; --card2:#FFFEFB;
+    --ink:#25332C; --muted:#6F7D74; --line:#EBDDC8; --line2:#E2D5BE;
+    --green:#2E5E4E; --green-d:#23493D; --green-bg:#E7F0E9;
+    --orange:#D96B43; --orange-d:#C25632; --orange-bg:#FDF0E8;
+    --blue:#3B7AA0; --blue-bg:#E8F1F6;
+    --yellow:#E9A93B; --yellow-bg:#FEF3D8;
+    --pink:#C65D7A; --pink-bg:#FBEAF0;
+    --shadow:0 10px 28px rgba(46,94,78,.08), 0 2px 6px rgba(46,94,78,.06);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1C2220; --bg2:#232B28; --card:#262E2A; --card2:#2A332F;
+      --ink:#F0EDE6; --muted:#A8B5AC; --line:#3A453F; --line2:#44514A;
+      --green:#7FB89E; --green-d:#9ACDB2; --green-bg:#2E423A;
+      --orange:#E88A66; --orange-d:#F0A080; --orange-bg:#3D2E26;
+      --blue:#7FB3D1; --blue-bg:#2C3E4A;
+      --yellow:#E9B85A; --yellow-bg:#3D3520;
+      --pink:#E08AA3; --pink-bg:#3D2A31;
+      --shadow:0 10px 28px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6}
+  a{color:inherit}
+  button,[role="button"]{min-height:44px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px 56px}
+
+  /* Header */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.02em}
+  .brand-mark{width:38px;height:38px;border-radius:11px;background:var(--green);display:grid;place-items:center;color:#fff;font-family:"Gowun Dodum",serif;font-size:19px;line-height:1}
+  @media(prefers-color-scheme:dark){.brand-mark{color:#16211C}}
+  .brand small{display:block;font-weight:600;color:var(--muted);font-size:11px;letter-spacing:.06em;margin-top:1px}
+  .brand-name{font-size:17px;line-height:1.1}
+  .top-link{font-size:13px;font-weight:700;color:var(--green);text-decoration:none;padding:10px 12px;border:1.5px solid var(--line2);border-radius:999px;background:var(--card);white-space:nowrap}
+  .top-link:hover{border-color:var(--green)}
+
+  .hero{padding:28px 0 8px;text-align:left}
+  .hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--green);color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em;padding:6px 12px;border-radius:999px}
+  @media(prefers-color-scheme:dark){.hero-badge{color:#16211C;background:var(--green)}}
+  .hero h1{font-size:clamp(28px,6vw,44px);line-height:1.12;letter-spacing:-.03em;margin:14px 0 10px;font-weight:900}
+  .hero h1 em{font-style:normal;color:var(--orange)}
+  .hero p{margin:0;color:var(--muted);font-size:15.5px;max-width:560px}
+  .hero p strong{color:var(--ink)}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;align-items:baseline;gap:7px}
+  .stat b{font-size:18px;letter-spacing:-.02em}
+  .stat span{font-size:12.5px;color:var(--muted);font-weight:600}
+
+  .deadline{margin-top:18px;background:linear-gradient(90deg,var(--orange),#E8845C);color:#fff;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+  .deadline-icon{flex-shrink:0;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:18px}
+  .deadline strong{font-size:14.5px}
+  .deadline p{margin:2px 0 0;font-size:13px;color:rgba(255,255,255,.94);line-height:1.5}
+  .deadline a{color:#fff;font-weight:800;text-underline-offset:3px}
+
+  /* Filters */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 4px;position:sticky;top:0;background:var(--bg);padding:12px 0 10px;z-index:5}
+  .chip{appearance:none;border:1.5px solid var(--line2);background:var(--card);color:var(--muted);font:inherit;font-size:13.5px;font-weight:700;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+  .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  @media(prefers-color-scheme:dark){.chip[aria-pressed="true"]{color:#16211C}}
+  .chip:focus-visible,.btn:focus-visible,.top-link:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .count-line{font-size:13px;color:var(--muted);margin:6px 2px 14px}
+  .count-line b{color:var(--ink)}
+
+  /* Cards */
+  .grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}.card.featured{grid-column:span 2}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .card[hidden]{display:none}
+  .cover{height:132px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:14px 16px}
+  .cover .cover-icon{position:absolute;right:14px;top:12px;width:64px;height:64px;opacity:.95}
+  .cover .cover-tag{position:relative;font-size:11px;font-weight:800;letter-spacing:.05em;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.88);color:#25332C}
+  .c-green{background:radial-gradient(120px 80px at 85% 10%,#7FB89E 0,transparent 60%),linear-gradient(135deg,#2E5E4E,#3E7A64)}
+  .c-orange{background:radial-gradient(120px 80px at 85% 10%,#FFC9A8 0,transparent 60%),linear-gradient(135deg,#C25632,#E07A4E)}
+  .c-blue{background:radial-gradient(120px 80px at 85% 10%,#A8D0E6 0,transparent 60%),linear-gradient(135deg,#2F6488,#4A90B5)}
+  .c-yellow{background:radial-gradient(120px 80px at 85% 10%,#FFE1A0 0,transparent 60%),linear-gradient(135deg,#B97F1F,#E0A93E)}
+  .c-pink{background:radial-gradient(120px 80px at 85% 10%,#F5B8C9 0,transparent 60%),linear-gradient(135deg,#A84A64,#C9718A)}
+  .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.28) 1.2px,transparent 1.3px);background-size:16px 16px;opacity:.5}
+  .card-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .badges{display:flex;flex-wrap:wrap;gap:6px}
+  .badge{font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;letter-spacing:.01em}
+  .b-free{background:var(--green-bg);color:var(--green-d)}
+  .b-print{background:var(--blue-bg);color:var(--blue)}
+  @media(prefers-color-scheme:dark){.b-print{color:#A8CFE6}}
+  .b-limit{background:var(--orange-bg);color:var(--orange-d)}
+  .b-sal{background:var(--yellow-bg);color:#8A5E12}
+  @media(prefers-color-scheme:dark){.b-sal{color:var(--yellow)}}
+  .card h2{margin:2px 0 0;font-size:18.5px;line-height:1.35;letter-spacing:-.02em;font-weight:900}
+  .card h2 .sub{color:var(--muted);font-weight:700;font-size:14px}
+  .desc{margin:0;color:var(--muted);font-size:13.8px;line-height:1.6}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:2px;font-size:12.8px;color:var(--muted);font-weight:600}
+  .meta span{display:inline-flex;align-items:center;gap:5px}
+  .meta svg{flex-shrink:0}
+  .levels{display:flex;gap:4px;margin-top:4px}
+  .lv{flex:1;text-align:center;font-size:11px;font-weight:800;padding:5px 0;border-radius:7px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+  .lv.on{background:var(--green-bg);color:var(--green-d);border-color:transparent}
+  .card-foot{margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:8px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;font-size:14.5px;padding:13px 16px;border-radius:13px;min-height:48px;transition:transform .12s ease, background .12s ease}
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-primary:hover{background:var(--green-d)}
+  @media(prefers-color-scheme:dark){.btn-primary{color:#16211C}}
+  .btn-orange{background:var(--orange);color:#fff}
+  .btn-orange:hover{background:var(--orange-d)}
+  .btn-ghost{background:var(--card2);border:1.5px solid var(--line2);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--green);color:var(--green-d)}
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media(max-width:380px){.btn-row{grid-template-columns:1fr}}
+  .hint{font-size:11.5px;color:var(--muted);text-align:center}
+
+  /* How to */
+  .howto{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .howto h2{margin:0 0 4px;font-size:17px;letter-spacing:-.02em}
+  .howto>p{margin:0;color:var(--muted);font-size:13.5px}
+  .steps{display:grid;gap:12px;margin-top:16px}
+  @media(min-width:640px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{display:flex;gap:11px}
+  .step-num{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900}
+  @media(prefers-color-scheme:dark){.step-num{color:#16211C}}
+  .step strong{font-size:13.8px;display:block}
+  .step p{margin:1px 0 0;font-size:12.8px;color:var(--muted);line-height:1.55}
+
+  .next{margin-top:16px;border:1.5px dashed var(--line2);border-radius:var(--radius);padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--bg2)}
+  .next strong{font-size:15.5px}
+  .next p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+  .next a{font-weight:800;font-size:13.5px;color:var(--green-d);text-decoration:none;border:1.5px solid var(--green);padding:10px 16px;border-radius:999px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+
+  footer{margin-top:28px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7}
+  footer a{color:var(--green-d);font-weight:700}
+  .empty{display:none;text-align:center;padding:36px 16px;color:var(--muted);font-size:14px;background:var(--card);border:1px dashed var(--line2);border-radius:var(--radius)}
+  .empty.show{display:block}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">살</div>
+      <div>
+        <div class="brand-name">제로살림</div>
+        <small>0SALIM.NOTE · 무료 자료실</small>
+      </div>
+    </div>
+    <a class="top-link" href="https://litt.ly/0salim" target="_blank" rel="noopener">리틀리에서 보기 ↗</a>
+  </div>
+
+  <header class="hero">
+    <span class="hero-badge">🎁 전부 무료 나눔</span>
+    <h1>무료 학습·놀이 PDF,<br><em>한곳에 모았어요</em></h1>
+    <p>리틀리에서 하나씩 찾지 마세요. 겨울방학 독서부터 색칠·퍼즐·살림 맛보기까지, <strong>지금 받을 수 있는 자료만</strong> 골라 담았습니다. 골라서 누르면 바로 다운로드돼요.</p>
+    <div class="hero-stats" aria-label="자료실 요약">
+      <div class="stat"><b>5종</b><span>자료 묶음</span></div>
+      <div class="stat"><b>146쪽+</b><span>인쇄용 PDF</span></div>
+      <div class="stat"><b>A4</b><span>집에서 바로 인쇄</span></div>
+    </div>
+    <div class="deadline" role="note">
+      <div class="deadline-icon" aria-hidden="true">⏰</div>
+      <div>
+        <strong>겨울방학 독서세트 8종 — 12월 7일(월)까지만 무료예요</strong>
+        <p>필요하신 분은 기간 안에 아래 첫 번째 카드에서 먼저 받아두세요. <a href="#reading">바로 가기 ↓</a></p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="filters" aria-label="자료 분류">
+    <button class="chip" type="button" data-filter="all" aria-pressed="true">전체</button>
+    <button class="chip" type="button" data-filter="study" aria-pressed="false">📚 학습</button>
+    <button class="chip" type="button" data-filter="play" aria-pressed="false">🎨 놀이·퍼즐</button>
+    <button class="chip" type="button" data-filter="life" aria-pressed="false">🏠 살림</button>
+  </nav>
+  <p class="count-line" id="countLine">자료 <b>5개</b>를 모두 보여드려요</p>
+
+  <main class="grid" id="grid">
+
+    <!-- 1. 독서세트 -->
+    <article class="card featured" data-cat="study" id="reading">
+      <div class="cover c-green">
+        <div class="dots" aria-hidden="true"></div>
+        <svg class="cover-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="10" y="12" width="20" height="40" rx="3" fill="#fff" opacity=".92"/><rect x="34" y="12" width="20" height="40" rx="3" fill="#fff" opacity=".65"/><path d="M16 22h8M16 29h8M16 36h8M40 22h8M40 29h8" stroke="#2E5E4E" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span class="cover-tag">기간 한정 · 12/7까지</span>
+      </div>
+      <div class="card-body">
+        <div class="badges">
+          <span class="badge b-free">무료 나눔</span>
+          <span class="badge b-limit">기간 한정</span>
+          <span class="badge b-print">A4 인쇄용</span>
+        </div>
+        <h2>겨울방학 독서세트 8종</h2>
+        <p class="desc">예비초등부터 고등까지, 학년별로 고른 한글·국어와 영어원서 추천 리스트예요. 방학 동안 뭘 읽힐지 고민될 때 학년만 골라 보세요.</p>
+        <div class="meta">
+          <span>📄 PDF 77쪽</span>
+          <span>📚 8종 세트 묶음 1개</span>
+          <span>👧 예비초등 ~ 고등</span>
+        </div>
+        <div class="card-foot">
+          <a class="btn btn-primary" href="https://zerosalim-note.github.io/winter/files/winter-reading-set-8.zip" download="제로살림_겨울방학_독서세트_8종.zip" aria-label="겨울방학 독서세트 8종 바로 다운로드">⬇ 바로 다운로드</a>
+          <span class="hint">회원가입 없이 바로 받아요 · 무료는 12/7까지</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. 컬러링북 -->
+    <article class="card" data-cat="play">
+      <div class="cover c-orange">
+        <div class="dots" aria-hidden="true"></div>
+        <svg class="cover-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 8l5.5 14.5L52 14l-6 15 6 15-14.5-8.5L32 50l-5.5-14.5L12 44l6-15-6-15 14.5 8.5L32 8z" fill="#fff" opacity=".92"/><circle cx="32" cy="29" r="5" fill="#D96B43"/></svg>
+        <span class="cover-tag">겨울 시즌 도안</span>
+      </div>
+      <div class="card-body">
+        <div class="badges">
+          <span class="badge b-free">무료 나눔</span>
+          <span class="badge b-print">A4 인쇄용</span>
+        </div>
+        <h2>크리스마스 컬러링북 <span class="sub">25종</span></h2>
+        <p class="desc">산타·트리·눈사람까지, 아이가 고르는 재미가 있는 겨울 색칠 도안 모음이에요. 굵은 선이라 어린 아이도 칠하기 쉬워요.</p>
+        <div class="meta">
+          <span>🎨 도안 25종</span>
+          <span>👧 유아 ~ 초등 저학년</span>
+        </div>
+        <div class="card-foot">
+          <a class="btn btn-orange" href="https://zerosalim-note.github.io/winter/files/christmas-coloring-25.pdf" download="제로살림_크리스마스_컬러링북_25종_A4인쇄용.pdf" aria-label="크리스마스 컬러링북 25종 바로 다운로드">⬇ 바로 다운로드</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. 영단어 퍼즐 -->
+    <article class="card" data-cat="study play">
+      <div class="cover c-blue">
+        <div class="dots" aria-hidden="true"></div>
+        <svg class="cover-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="10" y="10" width="44" height="44" rx="4" fill="#fff" opacity=".92"/><path d="M21 10v44M32 10v44M43 10v44M10 21h44M10 32h44M10 43h44" stroke="#3B7AA0" stroke-width="2"/><text x="15" y="19" font-size="8" font-weight="bold" fill="#2E5E4E">A</text><text x="26" y="30" font-size="8" font-weight="bold" fill="#D96B43">B</text><text x="37" y="41" font-size="8" font-weight="bold" fill="#3B7AA0">C</text></svg>
+        <span class="cover-tag">초등 필수 영단어</span>
+      </div>
+      <div class="card-body">
+        <div class="badges">
+          <span class="badge b-free">무료 나눔</span>
+          <span class="badge b-print">A4 인쇄용</span>
+        </div>
+        <h2>초등 영단어 가로세로 퍼즐 15</h2>
+        <p class="desc">초등 필수 영단어로 만든 크로스워드예요. 힌트 글자가 미리 채워져 있어 처음 푸는 아이도 막히지 않고, 정답은 맨 뒤에 있어요.</p>
+        <div class="meta">
+          <span>📄 PDF 31쪽</span>
+          <span>🧩 퍼즐 15개 + 정답</span>
+        </div>
+        <div class="levels" aria-label="레벨 1부터 5까지">
+          <span class="lv on">Lv.1</span><span class="lv on">Lv.2</span><span class="lv on">Lv.3</span><span class="lv on">Lv.4</span><span class="lv on">Lv.5</span>
+        </div>
+        <div class="card-foot">
+          <a class="btn btn-primary" href="https://zerosalim-note.github.io/winter/crossword/elementary-crossword-15.pdf" download="제로살림_초등_영단어_가로세로_퍼즐_15.pdf" aria-label="초등 영단어 가로세로 퍼즐 15 바로 다운로드">⬇ 바로 다운로드</a>
+          <span class="hint">Lv.1은 파닉스 끝낸 아이부터 추천해요</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4. 스도쿠 -->
+    <article class="card" data-cat="play">
+      <div class="cover c-yellow">
+        <div class="dots" aria-hidden="true"></div>
+        <svg class="cover-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="10" y="10" width="44" height="44" rx="4" fill="#fff" opacity=".94"/><path d="M25 10v44M39 10v44M10 25h44M10 39h44" stroke="#B97F1F" stroke-width="2.2"/><text x="15" y="21" font-size="9" font-weight="bold" fill="#2E5E4E">3</text><text x="29" y="35" font-size="9" font-weight="bold" fill="#D96B43">7</text><text x="43" y="49" font-size="9" font-weight="bold" fill="#3B7AA0">5</text><text x="43" y="21" font-size="9" font-weight="bold" fill="#25332C">1</text></svg>
+        <span class="cover-tag">두뇌 놀이 · 숫자 퍼즐</span>
+      </div>
+      <div class="card-body">
+        <div class="badges">
+          <span class="badge b-free">무료 나눔</span>
+          <span class="badge b-print">A4 인쇄용</span>
+        </div>
+        <h2>아이들 스도쿠 숫자 퍼즐 75</h2>
+        <p class="desc">작은 칸부터 시작하는 아이용 스도쿠예요. 숫자 감각과 집중력을 놀이처럼 키우고, 한 장씩 뜯어 쓰기 좋아요.</p>
+        <div class="meta">
+          <span>📄 PDF 38쪽</span>
+          <span>🔢 퍼즐 75개</span>
+        </div>
+        <div class="levels" aria-label="레벨 1부터 5까지">
+          <span class="lv on">Lv.1</span><span class="lv on">Lv.2</span><span class="lv on">Lv.3</span><span class="lv on">Lv.4</span><span class="lv on">Lv.5</span>
+        </div>
+        <div class="card-foot">
+          <a class="btn btn-primary" href="https://zerosalim-note.github.io/winter/files/kids-sudoku-75.pdf" download="제로살림_아이들_스도쿠_숫자퍼즐_75.pdf" aria-label="아이들 스도쿠 숫자 퍼즐 75 바로 다운로드">⬇ 바로 다운로드</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5. 살림 맛보기 -->
+    <article class="card" data-cat="life">
+      <div class="cover c-pink">
+        <div class="dots" aria-hidden="true"></div>
+        <svg class="cover-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="14" y="8" width="36" height="48" rx="5" fill="#fff" opacity=".94"/><path d="M22 20h20M22 28h20M22 36h13" stroke="#C65D7A" stroke-width="2.4" stroke-linecap="round"/><circle cx="44" cy="46" r="7" fill="#2E5E4E"/><path d="M41.5 46l2 2 3.5-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="cover-tag">살림 · 가계부 맛보기</span>
+      </div>
+      <div class="card-body">
+        <div class="badges">
+          <span class="badge b-free">무료 나눔</span>
+          <span class="badge b-sal">맛보기 1장</span>
+          <span class="badge b-print">A4 · A6 인쇄용</span>
+        </div>
+        <h2>냉장고 파먹기 · A6 바인더 <span class="sub">맛보기</span></h2>
+        <p class="desc">본품을 사기 전에 써보는 맛보기예요. 냉파 식단표는 냉장고 재고부터 비우는 한 주 계획에, 바인더 맛보기는 현금 관리 시작용으로 써보세요.</p>
+        <div class="meta">
+          <span>🧊 냉파 식단표 맛보기 1장</span>
+          <span>📒 A6 현금바인더 맛보기 1장</span>
+        </div>
+        <div class="card-foot">
+          <div class="btn-row">
+            <a class="btn btn-ghost" href="https://zerosalim-note.github.io/winter/files/naengpa-sample-1p.pdf" download="제로살림_냉장고파먹기_주간식단표_맛보기_1p.pdf" aria-label="냉장고 파먹기 맛보기 다운로드" style="font-size:13.5px;padding-left:8px;padding-right:8px">🧊 냉파 맛보기</a>
+            <a class="btn btn-ghost" href="https://zerosalim-note.github.io/winter/files/a6-binder-sample.pdf" download="제로살림_A6_현금바인더_맛보기.pdf" aria-label="A6 현금바인더 맛보기 다운로드" style="font-size:13.5px;padding-left:8px;padding-right:8px">📒 바인더 맛보기</a>
+          </div>
+          <span class="hint">두 가지 중 필요한 것만 골라 받아도 돼요</span>
+        </div>
+      </div>
+    </article>
+
+  </main>
+  <div class="empty" id="emptyState">이 분류에는 아직 자료가 없어요. 다른 분류를 눌러보세요.</div>
+
+  <section class="howto" aria-labelledby="howto-title">
+    <h2 id="howto-title">받는 법은 3단계면 끝나요</h2>
+    <p>앱 설치도, 회원가입도 필요 없어요.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div><strong>카드에서 골라요</strong><p>학년·레벨·쪽수를 보고 우리 아이(또는 우리 집)에 맞는 자료를 고르세요.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div><strong>바로 다운로드를 눌러요</strong><p>PDF가 바로 저장돼요. 폰에 받아두고 필요할 때 꺼내 써도 좋아요.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div><strong>A4로 인쇄해요</strong><p>실제 크기(100%)로 인쇄하면 퍼즐 칸과 글자가 딱 맞게 나와요.</p></div></div>
+    </div>
+  </section>
+
+  <div class="next">
+    <div>
+      <strong>✏️ 폰으로 바로 푸는 학습 웹앱도 있어요</strong>
+      <p>새싹 퀘스트 · 한자 급수 탐험대 · 아침 루틴 대시보드 — 인쇄 없이 여는 자료는 웹앱 모음에 따로 모았어요.</p>
+    </div>
+    <a href="https://zerosalim-note.github.io/winter/free-apps.html" aria-label="무료 학습 웹앱 모음으로 이동">웹앱 모음 보기 →</a>
+  </div>
+
+  <footer>
+    제로살림 무료 자료실 · 인스타그램 <a href="https://litt.ly/0salim" target="_blank" rel="noopener">@0salim.note</a><br>
+    자료는 가정에서 자유롭게 쓰세요. 파일 자체를 재배포하거나 판매하는 건 안 돼요.
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.card');
+  var countLine = document.getElementById('countLine');
+  var empty = document.getElementById('emptyState');
+  var labels = { all:'전체', study:'학습', play:'놀이·퍼즐', life:'살림' };
+  function apply(filter){
+    var visible = 0;
+    cards.forEach(function(card){
+      var cats = (card.getAttribute('data-cat')||'').split(' ');
+      var show = filter==='all' || cats.indexOf(filter)>-1;
+      card.hidden = !show;
+      if(show) visible++;
+    });
+    chips.forEach(function(chip){
+      chip.setAttribute('aria-pressed', chip.getAttribute('data-filter')===filter ? 'true':'false');
+    });
+    if(filter==='all'){
+      countLine.innerHTML = '자료 <b>' + visible + '개</b>를 모두 보여드려요';
+    } else {
+      countLine.innerHTML = '<b>' + labels[filter] + '</b> 자료 <b>' + visible + '개</b>예요';
+    }
+    empty.classList.toggle('show', visible===0);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){ apply(chip.getAttribute('data-filter')); });
+  });
+})();
+</script>
+</body>
+</html>
