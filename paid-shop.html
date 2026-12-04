@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>제로살림 유료 상품 모음</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF7F0; --bg2:#FFFDF8; --card:#FFFFFF; --card2:#FFFEFB;
+    --ink:#25332C; --muted:#6F7D74; --line:#EBDDC8; --line2:#E2D5BE;
+    --green:#2E5E4E; --green-d:#23493D; --green-bg:#E7F0E9;
+    --orange:#D96B43; --orange-d:#C25632; --orange-bg:#FDF0E8;
+    --blue:#3B7AA0; --blue-bg:#E8F1F6;
+    --yellow:#E9A93B; --yellow-bg:#FEF3D8;
+    --pink:#C65D7A; --pink-bg:#FBEAF0;
+    --shadow:0 10px 28px rgba(46,94,78,.08), 0 2px 6px rgba(46,94,78,.06);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1C2220; --bg2:#232B28; --card:#262E2A; --card2:#2A332F;
+      --ink:#F0EDE6; --muted:#A8B5AC; --line:#3A453F; --line2:#44514A;
+      --green:#7FB89E; --green-d:#9ACDB2; --green-bg:#2E423A;
+      --orange:#E88A66; --orange-d:#F0A080; --orange-bg:#3D2E26;
+      --blue:#7FB3D1; --blue-bg:#2C3E4A;
+      --yellow:#E9B85A; --yellow-bg:#3D3520;
+      --pink:#E08AA3; --pink-bg:#3D2A31;
+      --shadow:0 10px 28px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6}
+  a{color:inherit}
+  button,[role="button"]{min-height:44px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px 56px}
+
+  /* Header */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.02em}
+  .brand-mark{width:38px;height:38px;border-radius:11px;background:var(--green);display:grid;place-items:center;color:#fff;font-family:"Gowun Dodum",serif;font-size:19px;line-height:1}
+  @media(prefers-color-scheme:dark){.brand-mark{color:#16211C}}
+  .brand small{display:block;font-weight:600;color:var(--muted);font-size:11px;letter-spacing:.06em;margin-top:1px}
+  .brand-name{font-size:17px;line-height:1.1}
+  .top-link{font-size:13px;font-weight:700;color:var(--green);text-decoration:none;padding:10px 12px;border:1.5px solid var(--line2);border-radius:999px;background:var(--card);white-space:nowrap}
+  .top-link:hover{border-color:var(--green)}
+
+  .hero{padding:28px 0 8px;text-align:left}
+  .hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--orange);color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em;padding:6px 12px;border-radius:999px}
+  .hero h1{font-size:clamp(28px,6vw,44px);line-height:1.12;letter-spacing:-.03em;margin:14px 0 10px;font-weight:900}
+  .hero h1 em{font-style:normal;color:var(--orange)}
+  .hero p{margin:0;color:var(--muted);font-size:15.5px;max-width:560px}
+  .hero p strong{color:var(--ink)}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;align-items:baseline;gap:7px}
+  .stat b{font-size:18px;letter-spacing:-.02em}
+  .stat span{font-size:12.5px;color:var(--muted);font-weight:600}
+
+  /* Filters */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 4px;position:sticky;top:0;background:var(--bg);padding:12px 0 10px;z-index:5}
+  .chip{appearance:none;border:1.5px solid var(--line2);background:var(--card);color:var(--muted);font:inherit;font-size:13.5px;font-weight:700;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+  .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  @media(prefers-color-scheme:dark){.chip[aria-pressed="true"]{color:#16211C}}
+  .chip:focus-visible,.btn:focus-visible,.top-link:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .count-line{font-size:13px;color:var(--muted);margin:6px 2px 14px}
+  .count-line b{color:var(--ink)}
+
+  /* Cards */
+  .grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}.card.featured{grid-column:span 2}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .card[hidden]{display:none}
+  .cover{height:132px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:14px 16px}
+  .cover .cover-icon{position:absolute;right:14px;top:12px;width:64px;height:64px;opacity:.95}
+  .cover .cover-tag{position:relative;font-size:11px;font-weight:800;letter-spacing:.05em;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.88);color:#25332C}
+  .c-green{background:radial-gradient(120px 80px at 85% 10%,#7FB89E 0,transparent 60%),linear-gradient(135deg,#2E5E4E,#3E7A64)}
+  .c-orange{background:radial-gradient(120px 80px at 85% 10%,#FFC9A8 0,transparent 60%),linear-gradient(135deg,#C25632,#E07A4E)}
+  .c-blue{background:radial-gradient(120px 80px at 85% 10%,#A8D0E6 0,transparent 60%),linear-gradient(135deg,#2F6488,#4A90B5)}
+  .c-yellow{background:radial-gradient(120px 80px at 85% 10%,#FFE1A0 0,transparent 60%),linear-gradient(135deg,#B97F1F,#E0A93E)}
+  .c-pink{background:radial-gradient(120px 80px at 85% 10%,#F5B8C9 0,transparent 60%),linear-gradient(135deg,#A84A64,#C9718A)}
+  .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.28) 1.2px,transparent 1.3px);background-size:16px 16px;opacity:.5}
+  .card-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .badges{display:flex;flex-wrap:wrap;gap:6px}
+  .badge{font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;letter-spacing:.01em}
+  .b-paid{background:var(--orange-bg);color:var(--orange-d)}
+  .b-print{background:var(--blue-bg);color:var(--blue)}
+  @media(prefers-color-scheme:dark){.b-print{color:#A8CFE6}}
+  .b-sal{background:var(--yellow-bg);color:#8A5E12}
+  @media(prefers-color-scheme:dark){.b-sal{color:var(--yellow)}}
+  .card h2{margin:2px 0 0;font-size:18.5px;line-height:1.35;letter-spacing:-.02em;font-weight:900}
+  .card h2 .sub{color:var(--muted);font-weight:700;font-size:14px}
+  .desc{margin:0;color:var(--muted);font-size:13.8px;line-height:1.6}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:2px;font-size:12.8px;color:var(--muted);font-weight:600}
+  .meta span{display:inline-flex;align-items:center;gap:5px}
+  .price{font-size:21px;font-weight:900;letter-spacing:-.02em;margin-top:2px}
+  .price small{font-size:13px;color:var(--muted);font-weight:700;margin-left:2px}
+  .card-foot{margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:8px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;font-size:14.5px;padding:13px 16px;border-radius:13px;min-height:48px;transition:transform .12s ease, background .12s ease}
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-primary:hover{background:var(--green-d)}
+  @media(prefers-color-scheme:dark){.btn-primary{color:#16211C}}
+  .btn-orange{background:var(--orange);color:#fff}
+  .btn-orange:hover{background:var(--orange-d)}
+  .hint{font-size:11.5px;color:var(--muted);text-align:center}
+
+  /* How to */
+  .howto{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .howto h2{margin:0 0 4px;font-size:17px;letter-spacing:-.02em}
+  .howto>p{margin:0;color:var(--muted);font-size:13.5px}
+  .steps{display:grid;gap:12px;margin-top:16px}
+  @media(min-width:640px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{display:flex;gap:11px}
+  .step-num{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900}
+  @media(prefers-color-scheme:dark){.step-num{color:#16211C}}
+  .step strong{font-size:13.8px;display:block}
+  .step p{margin:1px 0 0;font-size:12.8px;color:var(--muted);line-height:1.55}
+
+  .next{margin-top:16px;border:1.5px dashed var(--line2);border-radius:var(--radius);padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--bg2)}
+  .next strong{font-size:15.5px}
+  .next p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+  .next a{font-weight:800;font-size:13.5px;color:var(--green-d);text-decoration:none;border:1.5px solid var(--green);padding:10px 16px;border-radius:999px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+
+  footer{margin-top:28px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7}
+  footer a{color:var(--green-d);font-weight:700}
+  .empty{display:none;text-align:center;padding:36px 16px;color:var(--muted);font-size:14px;background:var(--card);border:1px dashed var(--line2);border-radius:var(--radius)}
+  .empty.show{display:block}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">살</div>
+      <div>
+        <div class="brand-name">제로살림</div>
+        <small>0SALIM.NOTE · 유료 상품 모음</small>
+      </div>
+    </div>
+    <a class="top-link" href="https://litt.ly/0salim" target="_blank" rel="noopener">리틀리에서 보기 ↗</a>
+  </div>
+
+  <header class="hero">
+    <span class="hero-badge">🛒 유료 상품 모음</span>
+    <h1>제로살림 유료 상품,<br><em>한곳에 모았어요</em></h1>
+    <p>컬러링북부터 살림·가계부 속지까지, <strong>지금 리틀리 스토어에서 살 수 있는 상품만</strong> 골라 담았습니다. 원하는 상품을 골라 구매하기를 눌러보세요.</p>
+    <div class="hero-stats" aria-label="상품 모음 요약">
+      <div class="stat"><b>4종</b><span>유료 상품</span></div>
+      <div class="stat"><b>인쇄용</b><span>집에서 바로 출력</span></div>
+      <div class="stat"><b>리틀리</b><span>프로필 스토어 결제</span></div>
+    </div>
+  </header>
+
+  <nav class="filters" aria-label="상품 분류">
+    <button class="chip" type="button" data-filter="all" aria-pressed="true">전체</button>
+    <button class="chip" type="button" data-filter="coloring" aria-pressed="false">🎨 컬러링북</button>
+    <button class="chip" type="button" data-filter="life" aria-pressed="false">🏠 살림·가계부</button>
+  </nav>
+  <p class="count-line" id="countLine">상품 <b>4개</b>를 모두 보여드려요</p>
+
+  <main class="grid" id="grid">
+
+    <!-- 1. 공룡·유니콘·미로 컬러링북 -->
+    <article class="card featured" data-cat="coloring">
+      <div class="cover c-orange">
+        <div class="dots" aria-hidden="true"></div>
+        <svg class="cover-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 8l5.5 14.5L52 14l-6 15 6 15-14.5-8.5L32 50l-5.5-14.5L12 44l6-15-6-15 14.5 8.5L32 8z" fill="#fff" opacity=".92"/><circle cx="32" cy="29" r="5" fill="#D96B43"/></svg>
+        <span class="cover-tag">공룡 · 유니콘 · 미로</span>
+      </div>
+      <div class="card-body">
+        <div class="badges">
+          <span class="badge b-paid">유료 상품</span>
+          <span class="badge b-print">인쇄용</span>
+        </div>
+        <h2>공룡·유니콘·미로 컬러링북 <span class="sub">50종</span></h2>
+        <p class="desc">공룡·유니콘·미로 도안 50종을 한 번에 담은 컬러링북이에요. 아이가 고르는 재미가 있어, 색칠 놀이 시간에 꺼내 쓰기 좋아요.</p>
+        <div class="meta">
+          <span>🎨 도안 50종</span>
+          <span>👧 유아 ~ 초등</span>
+        </div>
+        <div class="price">2,900원 <small>정가 3,900원</small></div>
+        <div class="card-foot">
+          <a class="btn btn-orange" href="https://litt.ly/0salim/sale/1uOBvyw" target="_blank" rel="noopener" data-sale="1uOBvyw" aria-label="공룡·유니콘·미로 컬러링북 50종 구매하기">구매하기 →</a>
+          <span class="hint">A4 인쇄용 PDF 50쪽 · 결제 후 바로 다운로드</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. 냉장고 파먹기 식단표 노트 -->
+    <article class="card" data-cat="life">
+      <div class="cover c-green">
+        <div class="dots" aria-hidden="true"></div>
+        <svg class="cover-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="14" y="8" width="36" height="48" rx="5" fill="#fff" opacity=".94"/><path d="M22 20h20M22 28h20M22 36h13" stroke="#2E5E4E" stroke-width="2.4" stroke-linecap="round"/><circle cx="44" cy="46" r="7" fill="#D96B43"/><path d="M41.5 46l2 2 3.5-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="cover-tag">냉장고 재고부터 비우기</span>
+      </div>
+      <div class="card-body">
+        <div class="badges">
+          <span class="badge b-paid">유료 상품</span>
+          <span class="badge b-sal">식단표 노트</span>
+        </div>
+        <h2>냉장고 파먹기 식단표 노트 <span class="sub">10장</span></h2>
+        <p class="desc">냉장고 재고부터 비우는 한 주 계획에 쓰는 식단표 노트예요. 장보기 전에 냉장고를 한 번 훑어보고, 이번 주 식단을 미리 정해보세요.</p>
+        <div class="meta">
+          <span>🧊 식단표 10장</span>
+        </div>
+        <div class="price">2,900원</div>
+        <div class="card-foot">
+          <a class="btn btn-primary" href="https://litt.ly/0salim/sale/bJ5MRGE" target="_blank" rel="noopener" data-sale="bJ5MRGE" aria-label="냉장고 파먹기 식단표 노트 10장 구매하기">구매하기 →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. 레트로 미니 영수증 가계부 -->
+    <article class="card" data-cat="life">
+      <div class="cover c-yellow">
+        <div class="dots" aria-hidden="true"></div>
+        <svg class="cover-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="12" y="8" width="40" height="48" rx="4" fill="#fff" opacity=".94"/><path d="M12 16h40M12 16v-4h40v4M12 44l4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4" stroke="#B97F1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 26h24M20 32h24M20 38h14" stroke="#25332C" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span class="cover-tag">레트로 영수증 디자인</span>
+      </div>
+      <div class="card-body">
+        <div class="badges">
+          <span class="badge b-paid">유료 상품</span>
+          <span class="badge b-sal">가계부</span>
+        </div>
+        <h2>레트로 미니 영수증 가계부 <span class="sub">10장</span></h2>
+        <p class="desc">레트로 영수증 디자인의 미니 가계부예요. 하루 지출을 짧게 적어두고, 쓴 돈이 한눈에 보이게 정리해요.</p>
+        <div class="meta">
+          <span>🧾 가계부 10장</span>
+        </div>
+        <div class="price">2,900원</div>
+        <div class="card-foot">
+          <a class="btn btn-primary" href="https://litt.ly/0salim/sale/AC7Rsqm" target="_blank" rel="noopener" data-sale="AC7Rsqm" aria-label="레트로 미니 영수증 가계부 10장 구매하기">구매하기 →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4. A6 현금바인더 속지 -->
+    <article class="card" data-cat="life">
+      <div class="cover c-blue">
+        <div class="dots" aria-hidden="true"></div>
+        <svg class="cover-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="12" y="10" width="40" height="44" rx="5" fill="#fff" opacity=".94"/><rect x="18" y="18" width="28" height="6" rx="3" fill="#3B7AA0" opacity=".85"/><rect x="18" y="28" width="28" height="6" rx="3" fill="#2E5E4E" opacity=".85"/><rect x="18" y="38" width="18" height="6" rx="3" fill="#D96B43" opacity=".85"/></svg>
+        <span class="cover-tag">A6 바인더에 끼워 쓰기</span>
+      </div>
+      <div class="card-body">
+        <div class="badges">
+          <span class="badge b-paid">유료 상품</span>
+          <span class="badge b-sal">바인더 속지</span>
+        </div>
+        <h2>A6 현금바인더 속지 <span class="sub">12시트</span></h2>
+        <p class="desc">A6 현금바인더에 끼워 쓰는 속지 12시트예요. 현금 관리 시작용으로, 예산을 나누어 담아 써보세요.</p>
+        <div class="meta">
+          <span>📒 속지 12시트</span>
+          <span>📐 A6 사이즈</span>
+        </div>
+        <div class="price">2,900원</div>
+        <div class="card-foot">
+          <a class="btn btn-primary" href="https://litt.ly/0salim/sale/uqWzye3" target="_blank" rel="noopener" data-sale="uqWzye3" aria-label="A6 현금바인더 속지 12시트 구매하기">구매하기 →</a>
+        </div>
+      </div>
+    </article>
+
+  </main>
+  <div class="empty" id="emptyState">이 분류에는 아직 상품이 없어요. 다른 분류를 눌러보세요.</div>
+
+  <section class="howto" aria-labelledby="howto-title">
+    <h2 id="howto-title">구매하는 법은 3단계면 끝나요</h2>
+    <p>회원가입 없이, 리틀리 스토어에서 바로 구매해요.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div><strong>카드에서 골라요</strong><p>종류·장수·가격을 보고 우리 아이(또는 우리 집)에 맞는 상품을 고르세요.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div><strong>구매하기를 눌러요</strong><p>리틀리 스토어로 이동해요. 상품 안내를 한 번 더 확인하고 결제하세요.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div><strong>안내에 따라 받아요</strong><p>결제 뒤 리틀리 안내에 따라 파일을 받아 인쇄해서 쓰세요.</p></div></div>
+    </div>
+  </section>
+
+  <div class="next">
+    <div>
+      <strong>🎁 무료 자료가 먼저 필요하세요?</strong>
+      <p>무료로 받아볼 수 있는 학습·놀이 PDF와 웹앱은 무료 자료실에 따로 모았어요.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <a href="free-pdf.html" aria-label="무료 PDF 모음 보기">무료 PDF 모음 →</a>
+      <a href="free-apps.html" aria-label="무료 웹앱 모음 보기">무료 웹앱 모음 →</a>
+    </div>
+  </div>
+
+  <footer>
+    제로살림 유료 상품 모음 · <a href="https://litt.ly/0salim" target="_blank" rel="noopener">리틀리 스토어</a> · <a href="https://www.instagram.com/0salim.note/" target="_blank" rel="noopener">인스타그램 @0salim.note</a><br>
+    구매 전 리틀리 스토어의 상품 안내를 확인해주세요.
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.card');
+  var countLine = document.getElementById('countLine');
+  var empty = document.getElementById('emptyState');
+  var labels = { all:'전체', coloring:'컬러링북', life:'살림·가계부' };
+  function apply(filter){
+    var visible = 0;
+    cards.forEach(function(card){
+      var cats = (card.getAttribute('data-cat')||'').split(' ');
+      var show = filter==='all' || cats.indexOf(filter)>-1;
+      card.hidden = !show;
+      if(show) visible++;
+    });
+    chips.forEach(function(chip){
+      chip.setAttribute('aria-pressed', chip.getAttribute('data-filter')===filter ? 'true':'false');
+    });
+    if(filter==='all'){
+      countLine.innerHTML = '상품 <b>' + visible + '개</b>를 모두 보여드려요';
+    } else {
+      countLine.innerHTML = '<b>' + labels[filter] + '</b> 상품 <b>' + visible + '개</b>예요';
+    }
+    empty.classList.toggle('show', visible===0);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){ apply(chip.getAttribute('data-filter')); });
+  });
+})();
+</script>
+</body>
+</html>
