@@ -148,8 +148,8 @@
   }
   .s+.s{margin-top:6px}
   .s.speaking{
-    background:linear-gradient(180deg,rgba(255,214,130,0) 58%,rgba(255,199,92,.52) 58%,rgba(255,199,92,.52) 94%,rgba(255,214,130,0) 94%);
-    border-radius:3px;
+    background:linear-gradient(180deg,rgba(255,214,130,0) 60%,rgba(255,199,92,.46) 60%,rgba(255,199,92,.46) 93%,rgba(255,214,130,0) 93%);
+    border-radius:4px;
   }
   .text .dots{display:flex;justify-content:center;gap:5px;margin-top:12px}
   .text .dots b{width:5px;height:5px;border-radius:50%;background:#e2d6c1;transition:background .25s,transform .25s}
@@ -191,9 +191,9 @@
   .page.end .s{font-size:clamp(16px,4.4vw,20px);color:var(--ink-soft)}
   .again{
     margin:14px auto 0;display:inline-flex;align-items:center;gap:7px;
-    padding:9px 16px;border-radius:999px;border:1px solid #e6d8c1;background:#fffaf1;
+    padding:9px 16px;border-radius:999px;border:1px solid #e2d2b8;background:#fff8ec;
     font-family:'Nunito',sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.02em;
-    color:#8a6a3e;cursor:pointer;box-shadow:0 2px 8px rgba(120,90,40,.09);
+    color:#6b4a22;cursor:pointer;box-shadow:0 2px 8px rgba(120,90,40,.09);
   }
   .again:active{transform:scale(.97)}
   .again svg{width:14px;height:14px}
@@ -237,13 +237,6 @@
     font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:14px;letter-spacing:.02em;
     font-variant-numeric:tabular-nums;color:#ffe7c6;
   }
-  .hint{
-    position:absolute;left:0;right:0;bottom:calc(100% + 8px);text-align:center;
-    font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-    color:rgba(244,236,225,.44);pointer-events:none;transition:opacity .5s;
-  }
-  .stage.gone .hint{opacity:0}
-
   .toast{
     position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);
     transform:translate(-50%,14px);opacity:0;transition:all .35s var(--ease);
@@ -285,7 +278,6 @@
   </header>
 
   <main class="stage" id="stage">
-    <div class="hint" id="hint">Swipe or tap the page</div>
     <div class="book" id="book">
       <div class="page" id="page"></div>
       <div class="leaf" id="leaf"></div>
@@ -353,11 +345,12 @@
   var autoTimer = null;
   var startTimer = null;
   var voice = null;
+  var voiceBroken = false;
   var supported = ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
 
   var $ = function(id){ return document.getElementById(id); };
   var pageEl = $('page'), leafEl = $('leaf'), bookEl = $('book');
-  var numEl = $('num'), barEl = $('bar'), stageEl = $('stage');
+  var numEl = $('num'), barEl = $('bar');
   var playBtn = $('play'), prevBtn = $('prev'), nextBtn = $('next');
   var speedBtn = $('speed'), autoBtn = $('auto'), toastEl = $('toast');
 
@@ -483,9 +476,18 @@
     if (!state.playing) return;
     var lines = PAGES[state.page].lines;
     if (i >= lines.length){ return finishPage(my); }
+    if (voiceBroken) return stageFallback(my, i);
 
     state.si = i;
     highlight(i);
+
+    var started = false;
+    var wd = setTimeout(function(){            // no voice came out: read with timers instead
+      if (my !== token || started) return;
+      voiceBroken = true;
+      try { window.speechSynthesis.cancel(); } catch(e){}
+      stageFallback(my, i);
+    }, 1800);
 
     var u = new SpeechSynthesisUtterance(spokenText(lines[i]));
     u.lang = (voice && /^en/i.test(voice.lang)) ? voice.lang : 'en-US';
@@ -494,19 +496,27 @@
     u.pitch = 1.08;
     u.volume = 1;
 
+    u.onstart = function(){
+      started = true;
+      clearTimeout(wd);
+      if (my === token) highlight(i);
+    };
     u.onend = function(){
+      clearTimeout(wd);
       if (my !== token) return;
       speakAt(my, i + 1);
     };
     u.onerror = function(ev){
+      clearTimeout(wd);
       if (my !== token) return;
       var err = ev && ev.error;
       if (err === 'interrupted' || err === 'canceled') return;
-      speakAt(my, i + 1);             // never get stuck: still move on
+      voiceBroken = true;
+      stageFallback(my, i);           // keep the story moving without a broken voice
     };
 
     try { window.speechSynthesis.speak(u); }
-    catch(e){ speakAt(my, i + 1); }
+    catch(e){ voiceBroken = true; stageFallback(my, i); }
   }
 
   function stageFallback(my, i){
@@ -549,7 +559,6 @@
     state.page = target;
     state.si = 0;
     render(target);
-    stageEl.classList.add('gone');
     if (shouldRead){
       startTimer = setTimeout(function(){ readFrom(0); }, 220);
     }
@@ -598,12 +607,10 @@
       return;
     }
     readFrom(state.si || 0);
-    stageEl.classList.add('gone');
   });
 
   $('replay').addEventListener('click', function(){
     readFrom(0);
-    stageEl.classList.add('gone');
   });
 
   prevBtn.addEventListener('click', function(){ turn(-1); });
