@@ -576,9 +576,8 @@
     leafEl.style.transform = 'rotateY(0deg)';
     leafEl.style.opacity = '1';
     void leafEl.offsetWidth;
-    leafEl.style.transition = 'transform .72s var(--ease), opacity .55s ease-out .17s';
+    leafEl.style.transition = 'transform .72s var(--ease)';
     leafEl.style.transform = 'rotateY(' + (dir > 0 ? -118 : 118) + 'deg)';
-    leafEl.style.opacity = '0';
     requestAnimationFrame(function(){ leafEl.classList.add('turning'); });
     setTimeout(function(){
       leafEl.classList.remove('on','turning');
