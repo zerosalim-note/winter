@@ -4,12 +4,16 @@
 <meta charset="utf-8">
 <title>frame check</title>
 <style>
-  html,body{margin:0;height:100%;background:#0b0b0f}
-  #wrap{display:flex;align-items:center;justify-content:center;height:100%}
-  iframe{width:390px;height:844px;border:0;display:block;background:#000}
+  html,body{margin:0;height:100%;background:#0b0b0f;color:#888;font:12px/1.4 monospace}
+  #wrap{display:flex;align-items:center;justify-content:center;gap:24px;height:100%}
+  .cell{display:flex;flex-direction:column;align-items:center;gap:6px}
+  iframe{border:0;display:block;background:#000}
 </style>
 </head>
 <body>
-<div id="wrap"><iframe id="f" src="./index.html?f=4" title="preview"></iframe></div>
+<div id="wrap">
+  <div class="cell"><span>390 x 844</span><iframe src="./index.html?f=5" style="width:390px;height:844px" title="a"></iframe></div>
+  <div class="cell"><span>360 x 640</span><iframe src="./index.html?f=5" style="width:360px;height:640px" title="b"></iframe></div>
+</div>
 </body>
 </html>
